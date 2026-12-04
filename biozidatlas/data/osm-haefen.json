@@ -1,8 +1,8 @@
 {
  "_hinweis": "Sportboothäfen aus OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL). Infrastruktur: true = in OSM eingetragen, null = nicht eingetragen (unbekannt). Revier vom nächsten Beispielhafen übernommen, höchstens 30 km entfernt.",
- "stand": "2026-11-17",
- "anzahl": 1167,
- "weggelassen_zu_weit": 1228,
+ "stand": "2026-12-04",
+ "anzahl": 1189,
+ "weggelassen_zu_weit": 1237,
  "haefen": [
   {
    "id": "osm-n14130485473",
@@ -1160,6 +1160,21 @@
    }
   },
   {
+   "id": "osm-w213185609",
+   "name": "Berliner Ruder-Club Welle-Poseidon",
+   "revier": "binnensee",
+   "revier_von": "Berlin-Wannsee",
+   "revier_km": 0.4,
+   "lat": 52.4297,
+   "lon": 13.1672,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-w183855805",
    "name": "Berliner Ruder-Club e.V.",
    "revier": "binnensee",
@@ -1185,13 +1200,13 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
   {
    "id": "osm-w826500843",
-   "name": "Berliner Yacht Club",
+   "name": "Berliner Yacht-Club",
    "revier": "binnensee",
    "revier_von": "Berlin-Wannsee",
    "revier_km": 1.5,
@@ -1199,8 +1214,8 @@
    "lon": 13.1757,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -1775,6 +1790,21 @@
    }
   },
   {
+   "id": "osm-n14424925302",
+   "name": "Bootsanleger Am Brunnen",
+   "revier": "binnensee",
+   "revier_von": "Plau am See",
+   "revier_km": 29.0,
+   "lat": 53.4064,
+   "lon": 11.837,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-n2370361366",
    "name": "Bootsbau Gersch",
    "revier": "fluss",
@@ -1799,8 +1829,8 @@
    "lon": 13.0509,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -1865,6 +1895,36 @@
    }
   },
   {
+   "id": "osm-n14424773507",
+   "name": "Bootshafen BEECH Resort Plauer See",
+   "revier": "binnensee",
+   "revier_von": "Plau am See",
+   "revier_km": 5.9,
+   "lat": 53.4075,
+   "lon": 12.2886,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
+   "id": "osm-n14424773506",
+   "name": "Bootshafen Campingpark Zuruf",
+   "revier": "binnensee",
+   "revier_von": "Plau am See",
+   "revier_km": 3.1,
+   "lat": 53.434,
+   "lon": 12.286,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": true,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-w217838127",
    "name": "Bootshafen Campingplatz Stover Strand",
    "revier": "fluss",
@@ -1895,6 +1955,21 @@
    }
   },
   {
+   "id": "osm-n14424925305",
+   "name": "Bootshafen Lübstorf",
+   "revier": "ostsee-mitte",
+   "revier_von": "Wismar",
+   "revier_km": 19.8,
+   "lat": 53.7216,
+   "lon": 11.4256,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": true,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-w97661231",
    "name": "Bootshafen Quandt",
    "revier": "ostsee-west",
@@ -1917,6 +1992,21 @@
    "revier_km": 9.1,
    "lat": 52.5114,
    "lon": 13.1944,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
+   "id": "osm-n14424688801",
+   "name": "Bootshafen Röbel",
+   "revier": "binnensee",
+   "revier_von": "Waren (Müritz)",
+   "revier_km": 13.7,
+   "lat": 53.3965,
+   "lon": 12.6266,
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
@@ -2024,7 +2114,7 @@
    "lon": 12.9311,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -2040,7 +2130,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -2101,6 +2191,21 @@
     "waschanlage": null,
     "kran": null,
     "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
+   "id": "osm-w178851598",
+   "name": "Bootshaus Kossack",
+   "revier": "binnensee",
+   "revier_von": "Berlin-Wannsee",
+   "revier_km": 19.0,
+   "lat": 52.5914,
+   "lon": 13.2682,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -2172,6 +2277,21 @@
    "revier_km": 29.6,
    "lat": 51.3964,
    "lon": 7.0578,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
+   "id": "osm-w160026370",
+   "name": "Bootshaus Waller",
+   "revier": "binnensee",
+   "revier_von": "Berlin-Wannsee",
+   "revier_km": 1.0,
+   "lat": 52.4244,
+   "lon": 13.1628,
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
@@ -2264,8 +2384,8 @@
    "lon": 12.849,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -2309,8 +2429,8 @@
    "lon": 12.8116,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -2474,7 +2594,7 @@
    "lon": 12.9413,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -2504,8 +2624,8 @@
    "lon": 13.0455,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -2519,8 +2639,8 @@
    "lon": 13.1646,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -2720,6 +2840,21 @@
    }
   },
   {
+   "id": "osm-n14424773504",
+   "name": "Campinghafen Heidepark Silz",
+   "revier": "binnensee",
+   "revier_von": "Plau am See",
+   "revier_km": 13.5,
+   "lat": 53.5082,
+   "lon": 12.452,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-w923201838",
    "name": "Charterbasis MYM",
    "revier": "binnensee",
@@ -2805,7 +2940,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -3290,6 +3425,21 @@
    }
   },
   {
+   "id": "osm-n14424773502",
+   "name": "Elde-Hafen an der Metow",
+   "revier": "binnensee",
+   "revier_von": "Plau am See",
+   "revier_km": 0.3,
+   "lat": 53.4586,
+   "lon": 12.2709,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-w114537080",
    "name": "Essener Kanu- und Segelgesellschaft",
    "revier": "fluss",
@@ -3342,21 +3492,6 @@
    "revier_km": 29.2,
    "lat": 51.401,
    "lon": 7.0435,
-   "infrastruktur": {
-    "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
-    "trockenliegeplatz": null
-   }
-  },
-  {
-   "id": "osm-n10007278355",
-   "name": "FB-Yachtcharter",
-   "revier": "binnensee",
-   "revier_von": "Plau am See",
-   "revier_km": 10.4,
-   "lat": 53.4658,
-   "lon": 12.4234,
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
@@ -3496,6 +3631,21 @@
     "waschanlage": null,
     "kran": null,
     "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
+   "id": "osm-n14424797899",
+   "name": "Ferienpark Seehof, Sportboothafen",
+   "revier": "ostsee-mitte",
+   "revier_von": "Wismar",
+   "revier_km": 23.0,
+   "lat": 53.6924,
+   "lon": 11.4386,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -4124,7 +4274,7 @@
    "lon": 12.9366,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -4370,6 +4520,21 @@
    }
   },
   {
+   "id": "osm-n14424773503",
+   "name": "Hafen Genuss-Ferien",
+   "revier": "binnensee",
+   "revier_von": "Waren (Müritz)",
+   "revier_km": 11.0,
+   "lat": 53.5198,
+   "lon": 12.5186,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": true,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-n2066626455",
    "name": "Hafen Gothmund",
    "revier": "ostsee-west",
@@ -4426,6 +4591,21 @@
     "waschanlage": null,
     "kran": null,
     "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
+   "id": "osm-w1583332960",
+   "name": "Hafen Klink am Schloss",
+   "revier": "binnensee",
+   "revier_von": "Waren (Müritz)",
+   "revier_km": 5.3,
+   "lat": 53.4802,
+   "lon": 12.6284,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -4529,7 +4709,7 @@
    "lon": 12.7223,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -4800,7 +4980,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -4866,7 +5046,7 @@
   },
   {
    "id": "osm-n2076369251",
-   "name": "Hafen Unruh Marine",
+   "name": "Hafen Unruh Marine Cityport Werder",
    "revier": "binnensee",
    "revier_von": "Potsdam",
    "revier_km": 9.0,
@@ -5700,7 +5880,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -6095,7 +6275,7 @@
    }
   },
   {
-   "id": "osm-n482794547",
+   "id": "osm-w1587325135",
    "name": "Lindauer Segler-Club",
    "revier": "bodensee",
    "revier_von": "Lindau",
@@ -6480,7 +6660,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -6540,7 +6720,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -6659,7 +6839,7 @@
    "lon": 12.649,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -6749,8 +6929,8 @@
    "lon": 12.6334,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -6809,7 +6989,7 @@
    "lon": 12.9324,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -6959,7 +7139,7 @@
    "lon": 12.9156,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -7169,8 +7349,8 @@
    "lon": 13.1877,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -7244,7 +7424,7 @@
    "lon": 12.7278,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -7334,8 +7514,8 @@
    "lon": 12.2766,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -7439,8 +7619,8 @@
    "lon": 13.2407,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -7499,7 +7679,7 @@
    "lon": 12.933,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -7515,7 +7695,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -7531,6 +7711,21 @@
     "waschanlage": null,
     "kran": null,
     "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
+   "id": "osm-n1918732405",
+   "name": "Marina Wendenschloss",
+   "revier": "binnensee",
+   "revier_von": "Berlin-Wannsee",
+   "revier_km": 27.8,
+   "lat": 52.4267,
+   "lon": 13.5824,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -7619,8 +7814,8 @@
    "lon": 12.9136,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -7635,7 +7830,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -7680,7 +7875,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -7725,7 +7920,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -8045,13 +8240,13 @@
    }
   },
   {
-   "id": "osm-n1932402684",
+   "id": "osm-w1584850684",
    "name": "Motor-Boot-Club Berlin e. V.",
    "revier": "binnensee",
    "revier_von": "Berlin-Wannsee",
    "revier_km": 0.3,
-   "lat": 52.4309,
-   "lon": 13.1672,
+   "lat": 52.4305,
+   "lon": 13.1674,
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
@@ -8085,7 +8280,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -8100,7 +8295,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -8205,7 +8400,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -8400,7 +8595,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -8580,7 +8775,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -8745,7 +8940,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -9110,6 +9305,21 @@
    }
   },
   {
+   "id": "osm-w160026373",
+   "name": "Potsdamer Ruder Club Germania",
+   "revier": "binnensee",
+   "revier_von": "Berlin-Wannsee",
+   "revier_km": 0.4,
+   "lat": 52.4293,
+   "lon": 13.1671,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-n2076087434",
    "name": "Potsdamer Ruder-Gesellschaft",
    "revier": "binnensee",
@@ -9179,8 +9389,8 @@
    "lon": 13.1706,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -9554,8 +9764,8 @@
    "lon": 12.6193,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -9630,7 +9840,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -9704,8 +9914,8 @@
    "lon": 13.5843,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -10110,7 +10320,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -10280,6 +10490,21 @@
    }
   },
   {
+   "id": "osm-n14424925304",
+   "name": "Schweriner Marineclub",
+   "revier": "ostsee-mitte",
+   "revier_von": "Wismar",
+   "revier_km": 28.2,
+   "lat": 53.6457,
+   "lon": 11.4342,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-n489958661",
    "name": "Schwimmsteg Gehlsdorf",
    "revier": "ostsee-mitte",
@@ -10395,7 +10620,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -11060,6 +11285,21 @@
    }
   },
   {
+   "id": "osm-n14424797900",
+   "name": "Segelsportverein Hohen Viecheln",
+   "revier": "ostsee-mitte",
+   "revier_von": "Wismar",
+   "revier_km": 13.5,
+   "lat": 53.7812,
+   "lon": 11.5112,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": true,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-n13604427101",
    "name": "Segelsportverein Lancken-Granitz e. V .",
    "revier": "ostsee-ost",
@@ -11160,7 +11400,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -11175,7 +11415,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -11190,7 +11430,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -11204,8 +11444,8 @@
    "lon": 13.1893,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -11444,8 +11684,8 @@
    "lon": 13.1869,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -11670,7 +11910,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -11715,7 +11955,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -11880,7 +12120,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -11907,6 +12147,21 @@
    "revier_km": 20.4,
    "lat": 53.6279,
    "lon": 8.8443,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
+   "id": "osm-n14424773501",
+   "name": "Sportboothafen Fischerei Alt Schwerin",
+   "revier": "binnensee",
+   "revier_von": "Plau am See",
+   "revier_km": 6.4,
+   "lat": 53.4991,
+   "lon": 12.3345,
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
@@ -12046,6 +12301,21 @@
     "waschanlage": null,
     "kran": null,
     "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
+   "id": "osm-n14424773505",
+   "name": "Sportboothafen Naturcamping Malchow",
+   "revier": "binnensee",
+   "revier_von": "Plau am See",
+   "revier_km": 7.9,
+   "lat": 53.4945,
+   "lon": 12.3689,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -12305,6 +12575,21 @@
    }
   },
   {
+   "id": "osm-n2613230095",
+   "name": "Sportbootliegestelle Alter Nordhafen",
+   "revier": "binnensee",
+   "revier_von": "Berlin-Wannsee",
+   "revier_km": 14.5,
+   "lat": 52.557,
+   "lon": 13.2242,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-w854642699",
    "name": "Sportbootliegestelle Schiffbauerdamm 24h",
    "revier": "binnensee",
@@ -12345,7 +12630,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -12839,8 +13124,8 @@
    "lon": 13.0548,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -12930,7 +13215,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -12975,7 +13260,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -13215,7 +13500,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -13565,6 +13850,21 @@
    }
   },
   {
+   "id": "osm-n14421077153",
+   "name": "VIP-Marina Alt-Heiligensee",
+   "revier": "binnensee",
+   "revier_von": "Berlin-Wannsee",
+   "revier_km": 19.3,
+   "lat": 52.603,
+   "lon": 13.2084,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-n2075962666",
    "name": "VWG Berlin",
    "revier": "binnensee",
@@ -13605,6 +13905,21 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
+   "id": "osm-n14419532385",
+   "name": "Verein Seglerhaus am Wannsee",
+   "revier": "binnensee",
+   "revier_von": "Berlin-Wannsee",
+   "revier_km": 0.8,
+   "lat": 52.426,
+   "lon": 13.1628,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -13694,8 +14009,8 @@
    "lon": 12.6245,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -14040,7 +14355,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -14085,7 +14400,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -14115,7 +14430,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -14540,21 +14855,6 @@
    }
   },
   {
-   "id": "osm-w178851598",
-   "name": "Wassersportheim an der Malche",
-   "revier": "binnensee",
-   "revier_von": "Berlin-Wannsee",
-   "revier_km": 19.0,
-   "lat": 52.5914,
-   "lon": 13.2682,
-   "infrastruktur": {
-    "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
-    "trockenliegeplatz": null
-   }
-  },
-  {
    "id": "osm-n685541803",
    "name": "Wassersportverein \"Luv up\" eV Jemgum",
    "revier": "aestuar",
@@ -14780,6 +15080,21 @@
    }
   },
   {
+   "id": "osm-n14421077152",
+   "name": "Wassersportverein Tegel-Süd e.V.",
+   "revier": "binnensee",
+   "revier_von": "Berlin-Wannsee",
+   "revier_km": 17.7,
+   "lat": 52.5779,
+   "lon": 13.2732,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": true,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-n1380558197",
    "name": "Wassersportverein Varel e.V.",
    "revier": "nordsee",
@@ -14849,7 +15164,7 @@
    "lon": 13.6091,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -14960,6 +15275,21 @@
    }
   },
   {
+   "id": "osm-n14424797898",
+   "name": "Wasserwanderrastplatz Fischerdamm, Parchim",
+   "revier": "binnensee",
+   "revier_von": "Plau am See",
+   "revier_km": 28.4,
+   "lat": 53.4263,
+   "lon": 11.8409,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": null,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-n847057534",
    "name": "Wasserwanderrastplatz Havelkanal",
    "revier": "binnensee",
@@ -15020,6 +15350,21 @@
    }
   },
   {
+   "id": "osm-n14424925301",
+   "name": "Wasserwanderrastplatz Neuburg",
+   "revier": "binnensee",
+   "revier_von": "Plau am See",
+   "revier_km": 23.7,
+   "lat": 53.4097,
+   "lon": 11.9179,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": true,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-n1929163802",
    "name": "Wasserwanderrastplatz Plau am See",
    "revier": "binnensee",
@@ -15029,8 +15374,8 @@
    "lon": 12.27,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "kran": true,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -15485,13 +15830,13 @@
    }
   },
   {
-   "id": "osm-n1400960446",
+   "id": "osm-w1587325136",
    "name": "Yacht Club Lindau",
    "revier": "bodensee",
    "revier_von": "Lindau",
    "revier_km": 0.4,
-   "lat": 47.5451,
-   "lon": 9.688,
+   "lat": 47.5449,
+   "lon": 9.6874,
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
@@ -15620,13 +15965,13 @@
    }
   },
   {
-   "id": "osm-n2970163152",
+   "id": "osm-w929267622",
    "name": "Yacht-Club Müggelsee",
    "revier": "binnensee",
    "revier_von": "Berlin-Wannsee",
    "revier_km": 4.2,
-   "lat": 52.4667,
-   "lon": 13.1938,
+   "lat": 52.4668,
+   "lon": 13.1932,
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
@@ -15690,7 +16035,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -15749,7 +16094,7 @@
    "lon": 12.9341,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -16655,6 +17000,21 @@
    }
   },
   {
+   "id": "osm-n10007278355",
+   "name": "Yachthafen Malchow",
+   "revier": "binnensee",
+   "revier_von": "Plau am See",
+   "revier_km": 10.4,
+   "lat": 53.4658,
+   "lon": 12.4234,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": null,
+    "slipanlage": true,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-w166546814",
    "name": "Yachthafen Marina Wendtorf",
    "revier": "ostsee-west",
@@ -16800,7 +17160,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -16814,7 +17174,7 @@
    "lon": 13.0291,
    "infrastruktur": {
     "waschanlage": null,
-    "kran": null,
+    "kran": true,
     "slipanlage": null,
     "trockenliegeplatz": null
    }
@@ -17180,6 +17540,21 @@
    }
   },
   {
+   "id": "osm-w183791653",
+   "name": "Yachthafen am Großen Wannsee 4",
+   "revier": "binnensee",
+   "revier_von": "Berlin-Wannsee",
+   "revier_km": 1.0,
+   "lat": 52.4226,
+   "lon": 13.1672,
+   "infrastruktur": {
+    "waschanlage": null,
+    "kran": true,
+    "slipanlage": true,
+    "trockenliegeplatz": null
+   }
+  },
+  {
    "id": "osm-n8626455520",
    "name": "Yachthafen am Pichelssee",
    "revier": "binnensee",
@@ -17190,37 +17565,7 @@
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
-    "slipanlage": null,
-    "trockenliegeplatz": null
-   }
-  },
-  {
-   "id": "osm-n1919375820",
-   "name": "Yachthafen am Schloss - Klink",
-   "revier": "binnensee",
-   "revier_von": "Waren (Müritz)",
-   "revier_km": 5.4,
-   "lat": 53.4795,
-   "lon": 12.6283,
-   "infrastruktur": {
-    "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
-    "trockenliegeplatz": null
-   }
-  },
-  {
-   "id": "osm-w183791653",
-   "name": "Yachthafen am großen Wannsee 4",
-   "revier": "binnensee",
-   "revier_von": "Berlin-Wannsee",
-   "revier_km": 1.0,
-   "lat": 52.4226,
-   "lon": 13.1672,
-   "infrastruktur": {
-    "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
+    "slipanlage": true,
     "trockenliegeplatz": null
    }
   },
@@ -17442,21 +17787,6 @@
    "revier_km": 6.5,
    "lat": 54.2964,
    "lon": 13.1916,
-   "infrastruktur": {
-    "waschanlage": null,
-    "kran": null,
-    "slipanlage": null,
-    "trockenliegeplatz": null
-   }
-  },
-  {
-   "id": "osm-n2820079133",
-   "name": "kolula SUP",
-   "revier": "binnensee",
-   "revier_von": "Berlin-Wannsee",
-   "revier_km": 22.9,
-   "lat": 52.4795,
-   "lon": 13.5005,
    "infrastruktur": {
     "waschanlage": null,
     "kran": null,
