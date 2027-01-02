@@ -1,5 +1,11 @@
 # Die Artenliste für das Artenmodell.
 # Spalten: wissenschaftlicher Name <TAB> deutscher Name <TAB> Gruppe
+#          [<TAB> Synonyme, durch Komma getrennt]
+#
+# Die vierte Spalte ist fuer umbenannte Arten: iNaturalist fuehrt die
+# Schwedische Mehlbeere inzwischen als Scandosorbus intermedia. Ohne den
+# Eintrag waeren alle ihre Fotos als falsche Art verworfen worden.
+# Das Mal-Zeichen der Hybriden wird angeglichen, x und × sind gleich.
 # Auswahl: Straßen- und Parkbäume, die in deutschen Beständen tatsächlich
 # vorkommen. Wer eine Art streicht oder ergänzt, ändert nur diese Datei -
 # Ernte, Prüfung und Training lesen sie.
@@ -23,6 +29,7 @@ Juglans regia	Walnuss	laub
 Liquidambar styraciflua	Amberbaum	laub
 Platanus x hispanica	Platane	laub
 Populus nigra	Schwarzpappel	laub
+Populus x canadensis	Kanadische Pappel	laub
 Prunus avium	Vogelkirsche	laub
 Prunus serrulata	Japanische Blütenkirsche	laub
 Pyrus calleryana	Chinesische Wildbirne	laub
@@ -32,9 +39,10 @@ Quercus rubra	Roteiche	laub
 Robinia pseudoacacia	Robinie	laub
 Salix alba	Silberweide	laub
 Sorbus aucuparia	Eberesche	laub
-Sorbus intermedia	Schwedische Mehlbeere	laub
+Sorbus intermedia	Schwedische Mehlbeere	laub	Scandosorbus intermedia
 Tilia cordata	Winterlinde	laub
 Tilia platyphyllos	Sommerlinde	laub
+Tilia x europaea	Holländische Linde	laub
 Ulmus glabra	Bergulme	laub
 Abies alba	Weißtanne	nadel
 Larix decidua	Europäische Lärche	nadel

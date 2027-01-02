@@ -37,6 +37,27 @@ WAIT_CAP = 60        # Sekunden, Obergrenze fuer eine einzelne Wartezeit
 MAX_PAGES = 25       # harte Schranke, damit keine Seitenschleife laeuft
 
 
+def norm_name(n):
+    """iNaturalist schreibt Hybriden mit dem echten Mal-Zeichen (U+00D7), eine
+    von Hand gepflegte Liste mit einem ASCII-x. Ohne diese Angleichung waeren
+    im echten Lauf alle 200 Platanen durchgefallen."""
+    return (n or '').replace('\u00d7', 'x').replace('  ', ' ').strip().lower()
+
+
+def accepts(sci, also):
+    """Nimmt die Art selbst, ihre Unterarten und ausdruecklich genannte
+    Synonyme an - und nichts sonst. Ein Bild unter falschem Namen ist als
+    Trainingsbild schaedlicher als ein fehlendes."""
+    ok = [norm_name(sci)] + [norm_name(x) for x in also if x.strip()]
+
+    def take(got):
+        g = norm_name(got)
+        if not g:
+            return True                   # ohne Angabe glauben wir der Abfrage
+        return any(g == k or g.startswith(k + ' ') for k in ok)
+    return take
+
+
 def species(path):
     if not os.path.exists(path):
         raise SystemExit('Artenliste fehlt: %s' % path)
@@ -49,7 +70,8 @@ def species(path):
             part = line.split('\t')
             if len(part) < 3:
                 continue
-            out.append((part[0].strip(), part[1].strip(), part[2].strip()))
+            also = part[3].split(',') if len(part) > 3 else []
+            out.append((part[0].strip(), part[1].strip(), part[2].strip(), also))
     if not out:
         raise SystemExit('Artenliste ist leer: %s' % path)
     return out
@@ -70,16 +92,24 @@ def who_from(photo, obs):
     return name
 
 
-def rows_from(payload, sci, de, group):
+def rows_from(payload, sci, de, group, take=None):
     """Eine API-Antwort -> Manifestzeilen. Getrennt, damit sie ohne Netz
     gegen eine gespeicherte Antwort geprueft werden kann."""
+    if take is None:
+        take = accepts(sci, [])
     rows = []
-    skip = {'licence': 0, 'author': 0, 'url': 0}
+    skip = {'licence': 0, 'author': 0, 'url': 0, 'taxon': 0}
     other = {}
     for o in payload.get('results', []):
         got = ((o.get('taxon') or {}).get('name') or '').strip()
-        if got and got != sci:
+        # taxon_name zieht Unterarten UND Hybriden mit herein. "Pinus nigra
+        # nigra" ist noch diese Art, "Quercus x rosacea" ist es nicht - und ein
+        # Bild, das unter dem falschen Namen ins Training geht, ist schlimmer
+        # als ein fehlendes.
+        if not take(got):
             other[got] = other.get(got, 0) + 1
+            skip['taxon'] += len(o.get('photos') or [])
+            continue
         for p in (o.get('photos') or []):
             lic = (p.get('license_code') or '').lower()
             if lic not in OK:
@@ -132,8 +162,10 @@ def get(url, fetch=None, sleep=time.sleep):
     raise last
 
 
-def harvest(sci, de, group, want, per_page=200, fetch=None, sleep=time.sleep):
+def harvest(sci, de, group, want, per_page=200, fetch=None,
+            sleep=time.sleep, also=None):
     rows, page, seen, other = [], 1, set(), {}
+    take = accepts(sci, also or [])
     while len(rows) < want and page <= MAX_PAGES:
         q = urllib.parse.urlencode({
             'taxon_name': sci, 'quality_grade': 'research',
@@ -147,7 +179,7 @@ def harvest(sci, de, group, want, per_page=200, fetch=None, sleep=time.sleep):
             break
         if not payload.get('results'):
             break
-        got, skip, oth = rows_from(payload, sci, de, group)
+        got, skip, oth = rows_from(payload, sci, de, group, take)
         for k, v in oth.items():
             other[k] = other.get(k, 0) + v
         fresh = 0
@@ -158,12 +190,33 @@ def harvest(sci, de, group, want, per_page=200, fetch=None, sleep=time.sleep):
             rows.append(r)
             fresh += 1
         print('    Seite %d: %d neu, verworfen %d Lizenz / %d ohne Urheber'
-              % (page, fresh, skip['licence'], skip['author']))
+              ' / %d andere Art' % (page, fresh, skip['licence'],
+                                    skip['author'], skip['taxon']))
         if fresh == 0 and page > 1:
             break                      # keine neuen mehr, weiterblaettern zwecklos
         page += 1
         sleep(1.1)                     # iNaturalist bittet um hoechstens 1/s
     return rows[:want], other
+
+
+def dedupe_across(per_species_rows):
+    """photo_id -> unter welchen Arten es auftauchte. Was unter mehr als einer
+    auftaucht, wird ueberall verworfen: ein Bild mit zwei Artnamen ist als
+    Trainingsbild wertlos und als falsches Etikett schaedlich."""
+    where = {}
+    for sci, rows in per_species_rows:
+        for r in rows:
+            where.setdefault(r['photo_id'], set()).add(sci)
+    clashes = {p: n for p, n in where.items() if len(n) > 1}
+    kept, seen = [], set()
+    for sci, rows in per_species_rows:
+        for r in rows:
+            pid = r['photo_id']
+            if pid in clashes or pid in seen:
+                continue
+            seen.add(pid)
+            kept.append(r)
+    return kept, clashes
 
 
 def main(argv=None):
@@ -190,19 +243,33 @@ def main(argv=None):
     tmp = a.out + '.part'
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     total, empty, mismatch = 0, [], {}
+    per_species_rows = []
+    for sci, de, group, also in sp:
+        print('=== %s (%s)' % (sci, de))
+        rows, other = harvest(sci, de, group, a.per_species, also=also)
+        per_species_rows.append((sci, rows))
+        if not rows:
+            empty.append(sci)
+        if other:
+            mismatch[sci] = other
+        print('    -> %d Fotos' % len(rows))
+
+    # Dasselbe Foto kann unter ZWEI Arten auftauchen, wenn sich die Abfragen
+    # ueberschneiden. Welches Etikett dann stimmt, weiss niemand - also fliegt
+    # es auf beiden Seiten raus, mit Namen.
+    kept, clashes = dedupe_across(per_species_rows)
     with open(tmp, 'w', encoding='utf-8') as f:
-        for sci, de, group in sp:
-            print('=== %s (%s)' % (sci, de))
-            rows, other = harvest(sci, de, group, a.per_species)
-            for r in rows:
-                f.write(json.dumps(r, ensure_ascii=False) + '\n')
-            total += len(rows)
-            if not rows:
-                empty.append(sci)
-            if other:
-                mismatch[sci] = other
-            print('    -> %d Fotos' % len(rows))
+        for r in kept:
+            f.write(json.dumps(r, ensure_ascii=False) + '\n')
+    total = len(kept)
     os.replace(tmp, a.out)              # erst jetzt an seinen Platz
+    if clashes:
+        print('\nDOPPELT UNTER MEHREREN ARTEN - aus allen entfernt (%d Fotos):'
+              % len(clashes))
+        for pid, names in sorted(clashes.items())[:20]:
+            print('  %s: %s' % (pid, ', '.join(sorted(names))))
+        if len(clashes) > 20:
+            print('  ... und %d weitere' % (len(clashes) - 20))
 
     print('\n%d Fotos von %d Arten in %s' % (total, len(sp) - len(empty), a.out))
     if empty:
@@ -254,12 +321,72 @@ def selftest():
     assert r2 == [] and s2['author'] == 1
     print('  Ohne nennbaren Urheber: verworfen.')
 
-    # falsche Art wird gemeldet, nicht stillschweigend uebernommen
-    p3 = dict(P); p3 = json.loads(json.dumps(P))
+    # eine ANDERE Art wird gemeldet UND verworfen, nicht falsch etikettiert
+    p3 = json.loads(json.dumps(P))
     p3['results'][0]['taxon']['name'] = 'Tilia platyphyllos'
-    _, _, o3 = rows_from(p3, 'Tilia cordata', 'Winterlinde', 'laub')
+    r3, s3, o3 = rows_from(p3, 'Tilia cordata', 'Winterlinde', 'laub')
     assert o3 == {'Tilia platyphyllos': 1}, o3
-    print('  Abweichender Artname: gemeldet.')
+    assert r3 == [], r3
+    assert s3['taxon'] == 5, s3
+    print('  Andere Art: gemeldet und verworfen, nicht falsch etikettiert.')
+
+    # Unterart bleibt: "Pinus nigra nigra" IST noch Pinus nigra
+    p4 = json.loads(json.dumps(P))
+    p4['results'][0]['taxon']['name'] = 'Pinus nigra nigra'
+    r4, _, o4 = rows_from(p4, 'Pinus nigra', 'Schwarzkiefer', 'nadel')
+    assert len(r4) == 2 and o4 == {}, (r4, o4)
+    print('  Unterart: bleibt drin.')
+
+    # DER ZWEITE FEHLER AUS DEM ECHTEN LAUF: iNaturalist schreibt das
+    # Mal-Zeichen als U+00D7, die Liste als ASCII-x. Ohne Angleichung waeren
+    # alle 200 Platanen durchgefallen.
+    assert norm_name('Platanus \u00d7 hispanica') == norm_name('Platanus x hispanica')
+    p6 = json.loads(json.dumps(P))
+    p6['results'][0]['taxon']['name'] = 'Platanus \u00d7 hispanica'
+    r6, _, _ = rows_from(p6, 'Platanus x hispanica', 'Platane', 'laub',
+                         accepts('Platanus x hispanica', []))
+    assert len(r6) == 2, r6
+    print('  Mal-Zeichen x vs %s: angeglichen, Platane bleibt.' % '\u00d7')
+
+    # DER DRITTE: eine umbenannte Art. Scandosorbus intermedia ist Sorbus
+    # intermedia - ohne Synonym waeren es ebenfalls 200 verlorene Fotos.
+    p7 = json.loads(json.dumps(P))
+    p7['results'][0]['taxon']['name'] = 'Scandosorbus intermedia'
+    r7, _, _ = rows_from(p7, 'Sorbus intermedia', 'Mehlbeere', 'laub',
+                         accepts('Sorbus intermedia', ['Scandosorbus intermedia']))
+    assert len(r7) == 2, r7
+    r7b, _, _ = rows_from(p7, 'Sorbus intermedia', 'Mehlbeere', 'laub',
+                          accepts('Sorbus intermedia', []))
+    assert r7b == [], r7b
+    print('  Umbenannte Art: mit Synonym angenommen, ohne verworfen.')
+
+    # die Artenliste liest die vierte Spalte
+    import tempfile as _tf
+    _p = os.path.join(_tf.mkdtemp(), 'sp.tsv')
+    open(_p, 'w', encoding='utf-8').write(
+        'Sorbus intermedia\tMehlbeere\tlaub\tScandosorbus intermedia\n'
+        'Tilia cordata\tWinterlinde\tlaub\n')
+    sp = species(_p)
+    assert sp[0][3] == ['Scandosorbus intermedia'], sp[0]
+    assert sp[1][3] == [], sp[1]
+    print('  species.tsv: vierte Spalte wird gelesen, dritte bleibt gueltig.')
+
+    # Hybride fliegt: "Quercus x rosacea" ist nicht Quercus robur
+    p5 = json.loads(json.dumps(P))
+    p5['results'][0]['taxon']['name'] = 'Quercus x rosacea'
+    r5, _, _ = rows_from(p5, 'Quercus robur', 'Stieleiche', 'laub')
+    assert r5 == [], r5
+    print('  Hybride: fliegt raus.')
+
+    # DER FEHLER AUS DEM ECHTEN LAUF: dasselbe Foto unter zwei Arten
+    A = [{'photo_id': '1', 'sci': 'Quercus robur'},
+         {'photo_id': '2', 'sci': 'Quercus robur'}]
+    B = [{'photo_id': '2', 'sci': 'Quercus petraea'},
+         {'photo_id': '3', 'sci': 'Quercus petraea'}]
+    kept, clashes = dedupe_across([('Quercus robur', A), ('Quercus petraea', B)])
+    assert sorted(r['photo_id'] for r in kept) == ['1', '3'], kept
+    assert clashes == {'2': {'Quercus robur', 'Quercus petraea'}}, clashes
+    print('  Foto unter zwei Arten: aus BEIDEN entfernt und benannt.')
 
     # Backoff: 429 wird wiederholt und gibt nach RETRIES auf - nicht endlos
     calls = {'n': 0}; waits = []
