@@ -8,18 +8,32 @@ name: Harvest training manifest
 # weiterverbreitet, und die Herkunft jedes Fotos bleibt nachweisbar.
 #
 # ml/verify.py laeuft VOR dem Commit und bricht mit Fehlercode ab, wenn auch
-# nur eine Zeile nicht benutzbar ist. Ein Manifest, das durchfaellt, wird
-# nicht eingecheckt.
+# nur eine Zeile nicht benutzbar ist - ein leeres Manifest eingeschlossen.
+#
+# Der Push wird mit Rebase wiederholt: auf main committen andere Ablaeufe
+# (Antifouling-Daten) im Minutentakt, ein einfacher Push verliert das Rennen.
 
 on:
   workflow_dispatch:
     inputs:
       per_species:
-        description: Fotos je Art (400 reichen fuer einen ersten Durchgang)
+        description: Fotos je Art
         default: '400'
       only:
         description: nur diese eine Art (wiss. Name), leer = alle
         default: ''
+      min_per_species:
+        description: Mindestzahl je Art, sonst Abbruch (0 = aus)
+        default: '0'
+      require_all:
+        description: jede Art der Liste muss vertreten sein
+        type: boolean
+        default: false
+
+# Zwei gleichzeitige Laeufe wuerden dasselbe Manifest schreiben.
+concurrency:
+  group: ml-harvest-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -27,13 +41,20 @@ permissions:
 jobs:
   harvest:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
-      - name: Ernte - schreibt ml/manifest.jsonl
+      - name: Selbsttests - erst pruefen, dann fragen
         run: |
           python3 ml/harvest.py --selftest
+          python3 ml/verify.py  --selftest
+          python3 ml/fetch.py   --selftest
+          python3 ml/train.py   --selftest
+          python3 ml/split.py
+
+      - name: Ernte - schreibt ml/manifest.jsonl
+        run: |
           python3 ml/harvest.py \
             --species ml/species.tsv \
             --out ml/manifest.jsonl \
@@ -41,21 +62,34 @@ jobs:
             --only "${{ inputs.only }}"
 
       - name: Lizenzpruefung - bricht ab, statt zu warnen
-        run: python3 ml/verify.py --manifest ml/manifest.jsonl --species ml/species.tsv
+        run: |
+          python3 ml/verify.py \
+            --manifest ml/manifest.jsonl \
+            --species ml/species.tsv \
+            --min-per-species "${{ inputs.min_per_species }}" \
+            ${{ inputs.require_all && '--require-all' || '' }}
 
       - name: Namensnennung schreiben
         run: python3 ml/attribution.py --manifest ml/manifest.jsonl --out ml/ATTRIBUTION.md
 
       - name: Manifest einchecken
         run: |
+          set -u
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add ml/manifest.jsonl ml/ATTRIBUTION.md
-          git diff --cached --quiet && { echo "nichts Neues"; exit 0; }
+          if git diff --cached --quiet; then echo "nichts Neues"; exit 0; fi
           git commit -m "Training manifest: harvested and licence-checked
 
           Written by ml/harvest.py, checked by ml/verify.py before this commit.
           Licence and author come from each photograph's own record, never from
           the observation. Only CC0, CC BY and CC BY-SA - no NC, no ND. No
           images are stored here, only where each came from and who owns it."
-          git push
+          for i in 1 2 3 4 5; do
+            if git push; then echo "gepusht im Versuch $i"; exit 0; fi
+            echo "Push verloren (Versuch $i) - hole nach und versuche erneut"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || exit 1
+            sleep $((i * 5))
+          done
+          echo "Push nach 5 Versuchen nicht durchgekommen"
+          exit 1

@@ -2,12 +2,15 @@
 # Schreibt die Namensnennung fuer jedes benutzte Foto. CC BY und CC BY-SA
 # verlangen sie; CC0 nicht, aber sie steht trotzdem drin, weil die Herkunft
 # nachweisbar bleiben soll.
-import argparse, json, collections
+import argparse, json, collections, os
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--manifest', default='ml/manifest.jsonl')
 ap.add_argument('--out', default='ml/ATTRIBUTION.md')
 a = ap.parse_args()
+
+if not os.path.exists(a.manifest):
+    raise SystemExit('Manifest fehlt: %s  (erst ml/harvest.py)' % a.manifest)
 
 by_sp = collections.defaultdict(list)
 lic = collections.Counter()
@@ -37,4 +40,6 @@ with open(a.out, 'w', encoding='utf-8') as o:
             o.write('- %s, %s, [Beobachtung %s](%s)\n'
                     % (r['by'], r['licence'], r['obs_id'], r['page']))
         o.write('\n')
+if not by_sp:
+    raise SystemExit('Manifest ist leer: %s' % a.manifest)
 print('%s geschrieben: %d Fotos, %d Arten' % (a.out, sum(lic.values()), len(by_sp)))
