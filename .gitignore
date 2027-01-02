@@ -16,3 +16,7 @@
 !vta-repair.html
 !companions/index.html
 zeichnungen.png
+ml/images/
+ml/model/
+ml/work/
+__pycache__/

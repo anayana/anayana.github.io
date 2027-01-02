@@ -1,0 +1,6 @@
+# Ernte und Pruefung brauchen nur Pillow. Training braucht den Rest.
+Pillow>=10.0
+torch>=2.2
+torchvision>=0.17
+onnx>=1.15
+onnxruntime>=1.17

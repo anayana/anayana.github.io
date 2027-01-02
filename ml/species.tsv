@@ -1,0 +1,45 @@
+# Die Artenliste für das Artenmodell.
+# Spalten: wissenschaftlicher Name <TAB> deutscher Name <TAB> Gruppe
+# Auswahl: Straßen- und Parkbäume, die in deutschen Beständen tatsächlich
+# vorkommen. Wer eine Art streicht oder ergänzt, ändert nur diese Datei -
+# Ernte, Prüfung und Training lesen sie.
+Acer platanoides	Spitzahorn	laub
+Acer pseudoplatanus	Bergahorn	laub
+Acer campestre	Feldahorn	laub
+Aesculus hippocastanum	Rosskastanie	laub
+Ailanthus altissima	Götterbaum	laub
+Alnus glutinosa	Schwarzerle	laub
+Betula pendula	Hängebirke	laub
+Carpinus betulus	Hainbuche	laub
+Castanea sativa	Edelkastanie	laub
+Catalpa bignonioides	Trompetenbaum	laub
+Corylus colurna	Baumhasel	laub
+Crataegus monogyna	Eingriffliger Weißdorn	laub
+Fagus sylvatica	Rotbuche	laub
+Fraxinus excelsior	Gemeine Esche	laub
+Ginkgo biloba	Ginkgo	sonstige
+Gleditsia triacanthos	Lederhülsenbaum	laub
+Juglans regia	Walnuss	laub
+Liquidambar styraciflua	Amberbaum	laub
+Platanus x hispanica	Platane	laub
+Populus nigra	Schwarzpappel	laub
+Prunus avium	Vogelkirsche	laub
+Prunus serrulata	Japanische Blütenkirsche	laub
+Pyrus calleryana	Chinesische Wildbirne	laub
+Quercus petraea	Traubeneiche	laub
+Quercus robur	Stieleiche	laub
+Quercus rubra	Roteiche	laub
+Robinia pseudoacacia	Robinie	laub
+Salix alba	Silberweide	laub
+Sorbus aucuparia	Eberesche	laub
+Sorbus intermedia	Schwedische Mehlbeere	laub
+Tilia cordata	Winterlinde	laub
+Tilia platyphyllos	Sommerlinde	laub
+Ulmus glabra	Bergulme	laub
+Abies alba	Weißtanne	nadel
+Larix decidua	Europäische Lärche	nadel
+Picea abies	Gemeine Fichte	nadel
+Pinus nigra	Schwarzkiefer	nadel
+Pinus sylvestris	Waldkiefer	nadel
+Pseudotsuga menziesii	Douglasie	nadel
+Taxus baccata	Eibe	nadel

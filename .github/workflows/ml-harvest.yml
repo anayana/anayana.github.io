@@ -1,0 +1,61 @@
+name: Harvest training manifest
+
+# Der Sandkasten erreicht keinen Host im Internet, ein Runner schon. Dieser
+# Lauf fragt iNaturalist nach Fotos der Arten aus ml/species.tsv und schreibt
+# NUR ein Manifest - Art, Lizenz, Urheber, Quellseite, Bild-URL.
+#
+# Es landet kein einziges fremdes Bild im Repository. Damit wird nichts
+# weiterverbreitet, und die Herkunft jedes Fotos bleibt nachweisbar.
+#
+# ml/verify.py laeuft VOR dem Commit und bricht mit Fehlercode ab, wenn auch
+# nur eine Zeile nicht benutzbar ist. Ein Manifest, das durchfaellt, wird
+# nicht eingecheckt.
+
+on:
+  workflow_dispatch:
+    inputs:
+      per_species:
+        description: Fotos je Art (400 reichen fuer einen ersten Durchgang)
+        default: '400'
+      only:
+        description: nur diese eine Art (wiss. Name), leer = alle
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ernte - schreibt ml/manifest.jsonl
+        run: |
+          python3 ml/harvest.py --selftest
+          python3 ml/harvest.py \
+            --species ml/species.tsv \
+            --out ml/manifest.jsonl \
+            --per-species "${{ inputs.per_species }}" \
+            --only "${{ inputs.only }}"
+
+      - name: Lizenzpruefung - bricht ab, statt zu warnen
+        run: python3 ml/verify.py --manifest ml/manifest.jsonl --species ml/species.tsv
+
+      - name: Namensnennung schreiben
+        run: python3 ml/attribution.py --manifest ml/manifest.jsonl --out ml/ATTRIBUTION.md
+
+      - name: Manifest einchecken
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ml/manifest.jsonl ml/ATTRIBUTION.md
+          git diff --cached --quiet && { echo "nichts Neues"; exit 0; }
+          git commit -m "Training manifest: harvested and licence-checked
+
+          Written by ml/harvest.py, checked by ml/verify.py before this commit.
+          Licence and author come from each photograph's own record, never from
+          the observation. Only CC0, CC BY and CC BY-SA - no NC, no ND. No
+          images are stored here, only where each came from and who owns it."
+          git push
