@@ -258,6 +258,23 @@ function learnHome() {
     (m.asked ? '  ·  ' + m.right + '/' + m.asked : ''), () => learnMeasure(), 'big'));
   wrap.appendChild(go2);
 
+  /* Artenkunde kommt aus species.js und laedt traege. Fehlt die Datei, fehlt
+     die Zeile - und nicht die Startseite. */
+  if (typeof spQuizOpen === 'function' && typeof spCovered === 'function'
+      && spCovered().length) {
+    const a = s.spq || { asked: 0, right: 0 };
+    const go3 = lEl('div', 'lrow');
+    go3.appendChild(lBtn('🌳  ' + LX('Artenkunde', 'Species knowledge') +
+      (a.asked ? '  ·  ' + a.right + '/' + a.asked : ''), () => spQuizOpen(), 'big'));
+    wrap.appendChild(go3);
+    if (typeof spDisputedOpen === 'function' && spDisputed().length) {
+      const d = lBtn('?', () => spDisputedOpen(), 'sm');
+      d.title = LX('Wo die Quellen sich widersprechen',
+                   'Where the sources disagree');
+      go3.appendChild(d);
+    }
+  }
+
   wrap.appendChild(lEl('div', 'lsec', LX('Schadensfamilien', 'Families of finding')));
   const fams = lEl('div', 'lfams');
   learnBadges().forEach(b => {

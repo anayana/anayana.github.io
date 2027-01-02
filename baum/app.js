@@ -4,7 +4,7 @@
    camera + compass fallback. All data stays on the device.
    ===================================================================== */
 'use strict';
-const APP_VERSION = '3.43.0';
+const APP_VERSION = '3.44.0';
 const $ = id => document.getElementById(id);
 
 /* ============================ SCHEMA ============================ */

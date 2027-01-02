@@ -1,0 +1,26 @@
+name: Check source links
+
+# Die Artenprofile in vta/species.js tragen zu jeder Aussage eine Quelle. Ein
+# Beleg, der ins Leere zeigt, ist schlimmer als keiner - er sieht geprueft aus.
+# Der Sandkasten kommt nicht ins Netz, ein Runner schon.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 7 1 * *'        # einmal im Monat, nicht zur vollen Stunde
+  push:
+    paths:
+      - 'vta/species.js'
+      - 'tools/check-sources.py'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Jede Quellen-URL anfragen
+        run: python3 tools/check-sources.py vta/species.js

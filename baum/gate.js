@@ -238,6 +238,7 @@ async function gateLearn() {
         try { await loadScriptOnce('photos.js' + v); } catch (e) {}
         await loadScriptOnce('draw.js' + v);
         await loadScriptOnce('cases.js' + v);
+        await loadScriptOnce('species.js' + v);
         await loadScriptOnce('learn.js' + v);
       })();
       await learnLoading;
