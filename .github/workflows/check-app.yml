@@ -1,0 +1,88 @@
+name: Check app
+
+# Die App laedt ihre Teile als gewoehnliche Skripte in denselben Namensraum.
+# Zwei `const` mit demselben Namen sind dort ein SyntaxError: die zweite Datei
+# stirbt beim Parsen, und es fehlt danach ein Knopf statt einer Fehlermeldung.
+# Zweimal passiert (SPECIES, T), beide Male erst im Browser bemerkt.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'vta/**.js'
+      - 'baum/**.js'
+      - 'tools/check-globals.js'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+
+      - name: Syntax jeder Datei
+        run: |
+          for f in vta/*.js baum/*.js tools/*.js; do
+            node --check "$f" || { echo "SYNTAXFEHLER in $f"; exit 1; }
+          done
+          echo "alle Dateien parsen"
+
+      - name: Kein Name in zwei Dateien
+        run: node tools/check-globals.js vta baum
+
+      - name: GeoPackage-Selbsttest
+        run: |
+          node -e "
+            const g = require('./vta/gpkg.js');
+            const bad = g.gpkgSelftest();
+            if (bad.length) { console.log('FEHLER:\n  ' + bad.join('\n  ')); process.exit(1); }
+            console.log('GeoPackage-Selbsttest bestanden');
+          "
+
+      - name: GeoPackage gegen echtes SQLite
+        run: |
+          node -e "
+            const fs = require('fs'), g = require('./vta/gpkg.js');
+            const rows = [];
+            for (let i = 0; i < 3000; i++)
+              rows.push({ lon: 13 + i/10000, lat: 52 + i/10000, vals: ['B'+i, 30+i%50] });
+            rows.push({ lon: null, lat: null, vals: ['ohne Koordinate', null] });
+            rows[0].vals[0] = 'x'.repeat(30000);
+            fs.writeFileSync('/tmp/t.gpkg', g.gpkgBuild({ table: 'baeume',
+              columns: [{name:'tree_id',type:'TEXT'},{name:'dbh_cm',type:'REAL'}], rows: rows }));
+          "
+          python3 - <<'PY'
+          import sqlite3, sys
+          c = sqlite3.connect('/tmp/t.gpkg')
+          iv = c.execute('PRAGMA integrity_check').fetchall()
+          print('integrity_check:', iv[0][0])
+          if iv != [('ok',)]: sys.exit(1)
+          n = c.execute('select count(*) from baeume').fetchone()[0]
+          g = c.execute('select count(*) from baeume where geom is not null').fetchone()[0]
+          lang = c.execute('select max(length(tree_id)) from baeume').fetchone()[0]
+          print('%d Zeilen, %d mit Geometrie, laengster Text %d Zeichen' % (n, g, lang))
+          if n != 3001 or g != 3000 or lang != 30000: sys.exit(1)
+          print('GeoPackage von echtem SQLite gelesen')
+          PY
+
+      - name: Artenkunde
+        run: |
+          node -e "
+            const fs = require('fs');
+            eval(fs.readFileSync('vta/species.js', 'utf8'));
+            const q = spAllQuestions();
+            let bad = 0;
+            q.forEach(x => {
+              if (x.opts.length !== 4) bad++;
+              if (x.opts.filter(o => o === x.right).length !== 1) bad++;
+              if (!x.src || !x.src.u) bad++;
+            });
+            if (bad) { console.log(bad + ' FEHLER in den Fragen'); process.exit(1); }
+            console.log(spCovered().length + ' Arten, ' + spAgentKeys().length
+                        + ' Erreger, ' + q.length + ' Fragen - alle mit Quelle');
+          "

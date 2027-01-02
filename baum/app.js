@@ -4,7 +4,7 @@
    camera + compass fallback. All data stays on the device.
    ===================================================================== */
 'use strict';
-const APP_VERSION = '3.44.0';
+const APP_VERSION = '3.45.0';
 const $ = id => document.getElementById(id);
 
 /* ============================ SCHEMA ============================ */
@@ -9369,6 +9369,30 @@ function csv() {
   });
   return rows.join('\r\n');
 }
+/* Welche Spalten im GeoPackage eine Zahl sind. Alles andere wird Text:
+   eine Baumnummer "007" als Zahl zu speichern verliert die Null und laesst
+   sich nicht zurueckholen. Eine Zahl als Text zu speichern verliert nichts. */
+const GPKG_REAL = ['girth_cm', 'dbh_cm', 'height_m', 'crown_d_m', 'wall_t_cm',
+                   'radius_r_cm', 't_R', 'h_d', 'target_distance_m'];
+const GPKG_INT  = ['planted', 'vitality_roloff', 'crown_dieback_pct',
+                   'damage_class', 'interval_months'];
+function gpkgCols() {
+  /* lon und lat stehen nicht noch einmal als Spalte: die Geometrie ist der
+     Ort, und zwei Quellen fuer dieselbe Zahl laufen auseinander. */
+  return csvCols().filter(k => k !== 'lon' && k !== 'lat').map(k => ({
+    name: String(k).replace(/[^A-Za-z0-9_]/g, '_'),
+    type: GPKG_REAL.indexOf(k) >= 0 ? 'REAL' : GPKG_INT.indexOf(k) >= 0 ? 'INTEGER' : 'TEXT',
+    key: k
+  }));
+}
+function gpkgValue(k, p, a) {
+  if (k === 't_R') return a.tr == null ? null : a.tr;
+  if (k === 'h_d') return a.hd == null ? null : a.hd;
+  if (k === 'level') return a.lvl;
+  if (k === 'symptoms') return (p.symptoms || []).map(s => SYM_LABEL[s] || s).join(' | ');
+  const v = p[k];
+  return Array.isArray(v) ? v.join(' | ') : v;
+}
 function stamp() { return new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-'); }
 
 function voiceToggle(i) { speechStart(i); }
@@ -10652,6 +10676,35 @@ function wire() {
   $('bExpCsv').onclick = () => {
     dl('tree_register_' + stamp() + '.csv', csv(), 'text/csv');
     markExported();
+  };
+  /* GeoPackage ist das Format, in dem ein Amt arbeitet: eine Datei, mit
+     Typen, Koordinatenbezug und Sachdaten, die QGIS als Ebene oeffnet. Der
+     Schreiber dafuer wird erst beim Druck geholt - die App, die in den Wald
+     geht, traegt ihn nicht mit. */
+  $('bExpGpkg').onclick = async () => {
+    const b = $('bExpGpkg'), had = b.textContent;
+    try {
+      if (typeof gpkgBuild !== 'function') {
+        b.disabled = true; b.textContent = '\u2026';
+        await loadScriptOnce('gpkg.js' +
+          (typeof APP_VERSION === 'string' ? '?v=' + APP_VERSION : ''));
+      }
+      if (typeof gpkgBuild !== 'function') throw new Error('the GeoPackage part is not in this build');
+      const cols = gpkgCols();
+      const rows = CAT.features.map((f, i) => {
+        const p = props(i), a = assess(p);
+        const c = (f.geometry && f.geometry.coordinates) || [];
+        return { lon: c[0], lat: c[1], vals: cols.map(col => gpkgValue(col.key, p, a)) };
+      });
+      const buf = gpkgBuild({ table: 'baeume', columns: cols, rows: rows,
+        description: 'VTA Field \u2013 ' + (CAT.name || 'tree register') });
+      dl('tree_register_' + stamp() + '.gpkg',
+         new Blob([buf], { type: 'application/geopackage+sqlite3' }));
+      markExported();
+      toast(rows.length + ' trees written as a GeoPackage.');
+    } catch (e) {
+      toast('The GeoPackage could not be written: ' + ((e && e.message) || e));
+    } finally { b.disabled = false; b.textContent = had; }
   };
   $('bExpPhotos').onclick = async () => {
     let ps = [];
