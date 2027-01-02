@@ -28,7 +28,7 @@ eingecheckt.
 
 | Datei | Zweck | Netz nötig |
 |---|---|---|
-| `species.tsv` | 40 Straßen- und Parkbaumarten. Einzige Stelle zum Ändern | nein |
+| `species.tsv` | 42 Straßen- und Parkbaumarten, vierte Spalte für Synonyme. Einzige Stelle zum Ändern | nein |
 | `harvest.py` | fragt iNaturalist, schreibt `manifest.jsonl` | ja |
 | `verify.py` | harte Lizenzprüfung, Exitcode 1 bei jedem Verstoß | nein |
 | `attribution.py` | schreibt `ATTRIBUTION.md` aus dem Manifest | nein |
@@ -36,12 +36,50 @@ eingecheckt.
 | `split.py` | Teilung nach Beobachtung statt nach Bild | nein |
 | `train.py` | EfficientNet-B0 feinabstimmen, ONNX exportieren | nein |
 
-Selbsttests, die ohne Netz und ohne GPU laufen:
+Selbsttests, die ohne Netz und ohne GPU laufen. Die Action fährt sie vor
+jeder Abfrage an die API:
 
 ```bash
-python3 ml/harvest.py --selftest     # NC/ND/all-rights fliegen raus
-python3 ml/split.py                  # keine Beobachtung auf beiden Seiten
+python3 ml/harvest.py --selftest   # Lizenz, Artabgleich, Backoff, Entdopplung
+python3 ml/verify.py  --selftest   # neun Fälle, jeder mit erwartetem Exitcode
+python3 ml/fetch.py   --selftest   # Retry, .part-Aufräumen, kaputte Altdatei
+python3 ml/train.py   --selftest   # Dateiabgleich, Lesbarkeit, fehlende Klassen
+python3 ml/split.py                # keine Beobachtung auf beiden Seiten
+python3 ml/train.py   --dry-run    # Werkzeugkette bis ONNX, ohne ein Foto
 ```
+
+## Was ein langer Lauf sonst kippt
+
+Im ersten Lauf über alle Arten trat beides auf, was solche Pipelines still
+verdirbt. Beides ist jetzt abgefangen und durch Selbsttests festgehalten:
+
+**Dasselbe Foto unter zwei Arten.** Entdoppelt wurde je Art, nicht über Arten
+hinweg. Ein Foto, das unter mehr als einer Art auftaucht, wird jetzt aus
+**allen** entfernt und benannt — welches Etikett stimmt, ist von hier aus
+nicht zu entscheiden.
+
+**Die falsche Art unter dem richtigen Namen.** `taxon_name` zieht Nachbarn,
+Hybriden und Unterarten mit herein: 33 × *Alnus incana* unter Schwarzerle,
+34 × *Quercus muehlenbergii* unter Roteiche, 69 × *Salix* × *fragilis* unter
+Silberweide, 106 × *Tilia* × *europaea* unter den beiden Linden. Angenommen
+wird nur noch die Art selbst, ihre Unterarten und ausdrücklich genannte
+Synonyme.
+
+Diese Strenge hätte zwei Arten komplett verworfen, deshalb:
+
+- iNaturalist schreibt Hybriden mit **×** (U+00D7), die Liste mit ASCII-`x`.
+  Ohne Angleichung wären alle 200 Platanen durchgefallen. Die Namen werden
+  jetzt mit normalisiertem Zeichen verglichen.
+- Die Schwedische Mehlbeere läuft dort als *Scandosorbus intermedia*. Dafür
+  ist die **vierte Spalte** in `species.tsv` da: Synonyme, durch Komma
+  getrennt.
+
+Ebenfalls behoben: Retry mit gedeckeltem Backoff auf 429 und 5xx (404 nicht),
+atomares Schreiben des Manifests, Abbruch bei leerem Manifest, liegengebliebene
+`.part`-Dateien, unlesbare Bilder vor dem Training statt mittendrin, Abbruch
+bei unter zwei Arten, Meldung statt Absturz bei vollem GPU-Speicher, und ein
+Push mit Rebase-Wiederholung, weil auf `main` im Minutentakt anderes committet
+wird.
 
 ## Auf einem anderen Rechner
 
@@ -57,8 +95,8 @@ python3 ml/verify.py
 python3 ml/attribution.py
 ```
 
-**2. Bilder laden.** Das dauert und braucht Platz — 40 Arten × 400 Fotos sind
-rund 16.000 Bilder, etwa 1,5 GB bei 640 px.
+**2. Bilder laden.** Das dauert und braucht Platz — 42 Arten × 400 Fotos sind
+rund 16.800 Bilder, etwa 1,6 GB bei 640 px.
 
 ```bash
 pip install -r ml/requirements.txt
@@ -90,7 +128,7 @@ Aus der Literatur, nicht geschätzt:
 - Rindentextur verändert sich jahreszeitlich **weniger** als andere Organe —
   genau der Fall der Regelkontrolle im unbelaubten Zustand
 
-Realistisch für 40 Arten: **80–90 % Top-3.** Das reicht für einen Vorschlag,
+Realistisch für 42 Arten: **80–90 % Top-3.** Das reicht für einen Vorschlag,
 den der Kontrolleur bestätigt. Es reicht nicht, um unbeaufsichtigt zu
 entscheiden, und darf auch nicht so verkauft werden. `train.py` gibt deshalb
 Top-1 **und** Top-3 aus.
