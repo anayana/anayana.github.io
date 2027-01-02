@@ -16,6 +16,9 @@ project:
     - vta-repair.html      # outside vta/, so no worker of the app can intercept it
     - baum/                # a clean copy of the app at a path with no history
     - companions/
+    - schluesseldienst/    # a standalone site, copied as it is
+    - canis/
+    - biozidatlas/         # antifouling atlas prototype, a standalone app
 
 website:
   title: "A. Naya"

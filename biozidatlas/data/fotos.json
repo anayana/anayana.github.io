@@ -1,0 +1,137 @@
+{
+ "_hinweis": "Ausgewählte Fotos von Wikimedia Commons (Public Domain, CC0, CC BY, CC BY-SA) mit Urheber und Lizenz aus der Commons-API. Schlüssel = Organismus bzw. Motiv; die Seiten nennen den Nachweis unter jedem Bild. Neue Kandidaten holt der Workflow \"Fotos von Wikimedia Commons\" nach data/fotos-kandidaten.json.",
+ "fotos": {
+  "seepocken": [
+   {
+    "datei": "bilder/fotos/seepocken.jpg",
+    "titel": "File:Northern Acorn Barnacle (Fjærerur) (Semibalanus balanoides) - Andøy, Norway 2023-07-12.jpg",
+    "beschreibung": "Northern Acorn Barnacle (Semibalanus balanoides) in Andøy, Norway.",
+    "autor": "Ryan Hodnett",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Northern_Acorn_Barnacle_(Fj%C3%A6rerur)_(Semibalanus_balanoides)_-_And%C3%B8y,_Norway_2023-07-12.jpg"
+   }
+  ],
+  "miesmuscheln": [
+   {
+    "datei": "bilder/fotos/miesmuscheln.jpg",
+    "titel": "File:Magallana gigas - Mytilus edulis - Centre Ostréicole - Leucate.jpg",
+    "beschreibung": "Shells of Pacific oysters, Magallana gigas (Thunberg, 1793) (Syn. Crassostrea gigas), and Blue mussels, Mytilus edulis Linnaeus, 1758, oyster and mussel farming center, Grau de Leucate (Leucate lagoon outlet), Leucate, Département Aude, France.",
+    "autor": "H. Zell",
+    "lizenz": "CC BY-SA 3.0",
+    "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Magallana_gigas_-_Mytilus_edulis_-_Centre_Ostr%C3%A9icole_-_Leucate.jpg"
+   }
+  ],
+  "dreikantmuscheln": [
+   {
+    "datei": "bilder/fotos/dreikantmuscheln.jpg",
+    "titel": "File:Dreissena polymorpha 01.jpg",
+    "beschreibung": "Dreissena polymorpha (Pallas, 1771), Zebra mussel, right valve; height 2.6 cm; Originating from the Kleiner Bodensee, Neureut, Germany;  Shell of own collection, therefore not geocoded.",
+    "autor": "H. Zell",
+    "lizenz": "CC BY-SA 3.0",
+    "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Dreissena_polymorpha_01.jpg"
+   }
+  ],
+  "quaggamuscheln": [
+   {
+    "datei": "bilder/fotos/quaggamuscheln.jpg",
+    "titel": "File:Culver 064 ByssalThreads QMussel Medium.jpg",
+    "beschreibung": "Dreissena bugensis",
+    "autor": "Aleksandre Gogaladze",
+    "lizenz": "CC BY 4.0",
+    "lizenz_url": "https://creativecommons.org/licenses/by/4.0",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Culver_064_ByssalThreads_QMussel_Medium.jpg"
+   }
+  ],
+  "quagga_anlage": [
+   {
+    "datei": "bilder/fotos/quagga_anlage.jpg",
+    "titel": "File:Hoover Dam strainer basket quagga mussels.png",
+    "beschreibung": "A strainer basket from the filtration system of the Hoover Dam in the United States littered with quagga mussels (Dreissena bugensis).",
+    "autor": "U.S. Bureau of Reclamation",
+    "lizenz": "Public domain",
+    "lizenz_url": "",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Hoover_Dam_strainer_basket_quagga_mussels.png"
+   }
+  ],
+  "gruenalgen": [
+   {
+    "datei": "bilder/fotos/gruenalgen.jpg",
+    "titel": "File:Ulva intestinalis-f.jpg",
+    "beschreibung": "Tarmgrønske Ulva intestinalis består av to cellelag med hulrom mellom",
+    "autor": "Magnefl",
+    "lizenz": "CC BY-SA 3.0",
+    "lizenz_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Ulva_intestinalis-f.jpg"
+   }
+  ],
+  "algen": [
+   {
+    "datei": "bilder/fotos/algen.jpg",
+    "titel": "File:Cladophora glomerata in Malmön harbor.jpg",
+    "beschreibung": "Cladophora glomerata and Pylaiella littoralis in Malmön harbor, Malmön, Sotenäs Municipality, Sweden.",
+    "autor": "W.carter",
+    "lizenz": "CC0",
+    "lizenz_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Cladophora_glomerata_in_Malm%C3%B6n_harbor.jpg"
+   }
+  ],
+  "moostierchen": [
+   {
+    "datei": "bilder/fotos/moostierchen.jpg",
+    "titel": "File:Membranipore (Membranipora membranacea) sur une laminaire (Ifremer 00557-66859 - 43820).jpg",
+    "beschreibung": "Large, thin encrusting plates, Membranipora membranacea is a white calcified bryozoan, colonizing the fronds of kelp. Their zooids are rectangular in shape, as seen in these images. Adult colonies can cover several square decimeters, similar to lace, with a rounded edge.",
+    "autor": "Olivier Dugornay (Ifremer)",
+    "lizenz": "CC BY 4.0",
+    "lizenz_url": "https://creativecommons.org/licenses/by/4.0",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Membranipore_(Membranipora_membranacea)_sur_une_laminaire_(Ifremer_00557-66859_-_43820).jpg"
+   }
+  ],
+  "seescheiden": [
+   {
+    "datei": "bilder/fotos/seescheiden.jpg",
+    "titel": "File:Ciona intestinalis (YPM IZ 101854).jpeg",
+    "beschreibung": "PRESERVED_SPECIMEN; ; ; 10% form.->70% alc.; Det. by: Leanne E. Elder 2017; Ginsburg; IZ number 101854; lot count 1; 2017-08-24T00:00:00Z",
+    "autor": "Eric A. Lazo-Wasem",
+    "lizenz": "CC0",
+    "lizenz_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Ciona_intestinalis_(YPM_IZ_101854).jpeg"
+   }
+  ],
+  "biofilm": [
+   {
+    "datei": "bilder/fotos/biofilm.jpg",
+    "titel": "File:Biofouling sur une embarcation côtière (Ifremer 00555-66701 - 43688).jpg",
+    "beschreibung": "These photographs show a small boat on a beach at low tide in Brest harbor, whose hull is affected by biofouling. Biofouling is a phenomenon that appears in an aqueous or humid environment on the surface of an object immersed in this environment frequently or permanently. This phenomenon is explaine",
+    "autor": "Olivier Dugornay (Ifremer)",
+    "lizenz": "CC BY 4.0",
+    "lizenz_url": "https://creativecommons.org/licenses/by/4.0",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Biofouling_sur_une_embarcation_c%C3%B4ti%C3%A8re_(Ifremer_00555-66701_-_43688).jpg"
+   }
+  ],
+  "rumpf_seepocken": [
+   {
+    "datei": "bilder/fotos/rumpf_seepocken.jpg",
+    "titel": "File:Amphibalanus improvisus on a boat hull - Slät havstulpan 01.jpg",
+    "beschreibung": "Bay barnacles (Amphibalanus improvisus) on a boat hull. This boat is normally sailing in the Baltic Sea, in the archipelago of Stockholm, Sweden.",
+    "autor": "Sinikka Halme",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenz_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Amphibalanus_improvisus_on_a_boat_hull_-_Sl%C3%A4t_havstulpan_01.jpg"
+   }
+  ],
+  "rumpf_bewuchs": [
+   {
+    "datei": "bilder/fotos/rumpf_bewuchs.jpg",
+    "titel": "File:Biofouling sur une embarcation côtière (Ifremer 00555-66701 - 43693).jpg",
+    "beschreibung": "These photographs show a small boat on a beach at low tide in Brest harbor, whose hull is affected by biofouling. Biofouling is a phenomenon that appears in an aqueous or humid environment on the surface of an object immersed in this environment frequently or permanently. This phenomenon is explaine",
+    "autor": "Olivier Dugornay (Ifremer)",
+    "lizenz": "CC BY 4.0",
+    "lizenz_url": "https://creativecommons.org/licenses/by/4.0",
+    "quelle_url": "https://commons.wikimedia.org/wiki/File:Biofouling_sur_une_embarcation_c%C3%B4ti%C3%A8re_(Ifremer_00555-66701_-_43693).jpg"
+   }
+  ]
+ }
+}

@@ -15,8 +15,13 @@
 !baum/*.html
 !vta-repair.html
 !companions/index.html
+!schluesseldienst/*.html
+!canis/index.html
+!biozidatlas/*.html
 zeichnungen.png
 ml/images/
 ml/model/
 ml/work/
 __pycache__/
+biozidatlas/modelle/
+biozidatlas/video/
