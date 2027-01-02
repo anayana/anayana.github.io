@@ -2,6 +2,27 @@
 
 Portfolio-Website für Environmental Data Science – Projekte, Blog und CV.
 
+---
+
+## VTA Field – Übergabe
+
+**Stand und weiteres Vorgehen: [`ideas/vta-stand.md`](ideas/vta-stand.md)**
+
+Was wo liegt:
+
+| Pfad | Was |
+|---|---|
+| [`ideas/vta-stand.md`](ideas/vta-stand.md) | **Übergabeprotokoll** – Stand der drei Pakete, was fehlt, Reihenfolge, Marktzahlen |
+| `vta/` | die App (Feld, Übung, Office-Reiter) |
+| `baum/` | saubere Spiegelkopie derselben App |
+| [`ml/README.md`](ml/README.md) | Artenerkennung: Ernte, Lizenzprüfung, Training – Schritt für Schritt für einen anderen Rechner |
+| `tools/check-sources.py` | prüft, ob die Quellen der Artenprofile noch antworten |
+
+Die Zahlen im Übergabeprotokoll sind aus dem Code ausgezählt, nicht geschätzt.
+Was nicht belegt ist, steht dort ausdrücklich als ungeklärt.
+
+---
+
 ## Lokal rendern
 
 [Quarto installieren](https://quarto.org/docs/get-started/), dann im
