@@ -199,8 +199,6 @@ liegen. Alles darüber verkauft sich an Einzelpersonen nicht.
 
 ### Noch zu prüfen — nicht geraten
 
-- **„PTS"** konnte ich nicht als Produkt oder Verfahren bestimmen. Das kann
-  der direkteste Wettbewerber sein. **Das ist die wichtigste offene Frage.**
 - **Arbovia, arbus, BaumManager** veröffentlichen keine Preise.
 - Die Lücke zwischen Messen und Dokumentieren ist ein **Schluss aus fehlenden
   Belegen**, kein Beleg. Sie ist nicht nachgewiesen.
@@ -248,7 +246,6 @@ genanntem Preis. Die Strecke ist fertig und wartet.
   JavaScript ohnehin lesbar; privates Repo **mit** laufenden Pages braucht
   einen bezahlten Tarif. Die wirksamen Hebel sind Minifizierung und
   serverseitige Verlagerung des wertvollen Teils.
-- **„PTS" klären** — siehe oben.
 - Angeboten, noch nicht entschieden: Minifizierung im Quarto-Build und
   Urheberrechtskopf in den VTA-Dateien.
 
